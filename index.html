@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>smartwood-integration-app - informacje o aplikacji</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f6f9;
+            color: #343a40;
+            min-height: 100vh;
+            padding: 40px 32px 56px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            padding: 36px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .app-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+        .app-version {
+            display: inline-block;
+            background: #f1f3f5;
+            color: #495057;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 9px;
+            margin-left: 8px;
+            border: 1px solid #dee2e6;
+            vertical-align: middle;
+        }
+
+        p {
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: #495057;
+        }
+        p strong { color: #1a1a2e; }
+
+        hr {
+            border: none;
+            border-top: 1px solid #f0f2f5;
+        }
+
+        .contact {
+            font-size: 14px;
+            color: #495057;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        a { color: #1565c0; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .footer {
+            margin-top: 16px;
+            font-size: 11.5px;
+            color: #adb5bd;
+        }
+        .label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #adb5bd;
+            margin-bottom: 8px;
+        }
+        code {
+            background: #f1f3f5;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+
+    <div>
+        <span class="app-name">smartwood-integration-app</span>
+        <span class="app-version">v1.0.0</span>
+    </div>
+
+    <hr>
+
+    <div>
+        <div class="label">O aplikacji</div>
+        <p>
+            Wewnętrzna aplikacja firmy <strong>Smartwood</strong> - producenta i sprzedawcy drewnianych mebli oraz artykułów wyposażenia wnętrz.
+            Strona ta jest stroną informacyjną aplikacji, której adres zamieszczany jest w nagłówku <code>User-Agent</code> zapytań kierowanych do Allegro REST API.
+        </p>
+    </div>
+
+    <div>
+        <div class="label">Cel działania aplikacji</div>
+        <p>
+            Aplikacja służy do <strong>automatycznego pobierania i konsolidowania zamówień</strong> ze wszystkich kanałów sprzedaży firmy Smartwood w jednym miejscu.
+            Odpytuje Allegro REST API, pobiera nowe zamówienia oraz aktualizuje ich statusy, a następnie zapisuje przetworzone dane
+            do wewnętrznej bazy danych używanej przez dział logistyki i obsługi klienta.
+        </p>
+    </div>
+
+    <div>
+        <div class="label">Przetwarzanie i ochrona danych</div>
+        <p>
+            Aplikacja pobiera z Allegro API <strong>dane osobowe kupujących</strong> - imię, nazwisko, adres dostawy, adres e-mail, numer telefonu oraz dane fakturowe.
+            Dane te są <strong>niezbędne do przetworzenia zamówienia</strong>: przygotowania wysyłki, kontaktu z klientem, wystawienia etykiety kurierskiej oraz faktury VAT.
+            <strong>Dane wrażliwe są szyfrowane przed zapisem do bazy danych</strong> - żadne dane osobowe nie są przechowywane w postaci jawnej (szyfrowanie AES).
+            Dane są odszyfrowywane wyłącznie w momencie realizacji zamówienia przez uprawnionego pracownika.
+            Dane przechowywane są przez <strong>2 lata od daty dostarczenia</strong> i nie są udostępniane podmiotom trzecim.
+        </p>
+    </div>
+
+    <hr>
+
+    <div>
+        <div class="label">Właściciel aplikacji / kontakt</div>
+        <div class="contact">
+            <span>Smartwood - wewnętrzny system IT</span>
+            <span><a href="mailto:real@mail.pl">real@mail.pl</a></span>
+        </div>
+    </div>
+
+    <div class="footer">
+        User-Agent: <code>smartwood-integration-app/1.0.0 (+https://Linkacz)</code>
+    </div>
+
+</div>
+</body>
+</html>
